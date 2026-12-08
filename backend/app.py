@@ -7,6 +7,17 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parent.parent / '.env')
 app=Flask(__name__); CORS(app)
 def db(): return mysql.connector.connect(host=os.getenv('DB_HOST','localhost'),user=os.getenv('DB_USER','root'),password=os.getenv('DB_PASSWORD',''),database=os.getenv('DB_NAME','ashish_portfolio'))
+@app.get('/')
+def home():
+    return jsonify({
+        'status': 'success',
+        'message': 'Ashish Portfolio Backend API is running!',
+        'endpoints': [
+            '/api/health',
+            '/api/projects',
+            '/api/contact'
+        ]
+    })
 @app.get('/api/health')
 def health(): return jsonify({'status':'ok'})
 @app.get('/api/projects')
