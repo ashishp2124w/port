@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import heroPortraitImg from './assets/ashish-portrait.jpg';
 import {
     AnimatePresence,
     MotionConfig,
@@ -347,42 +348,23 @@ export function HeroSection({ onViewProjects, resumeUrl, ArrowIcon }) {
                     style={
                         isFinePointer && !prefersReducedMotion
                             ? {
-                                  rotateX: smoothCardTiltX,
-                                  rotateY: smoothCardTiltY,
-                                  transformPerspective: 950,
-                              }
+                                rotateX: smoothCardTiltX,
+                                rotateY: smoothCardTiltY,
+                                transformPerspective: 950,
+                            }
                             : undefined
                     }
                 >
                     <div className="art-card">
-                        <div className="code">
-                            <b>01</b>
-                            <span>react()</span>
-                            <span>python()</span>
-                            <span>mysql()</span>
-                            <span>ship()</span>
-                        </div>
-                        <div className="monogram" aria-hidden="true">
-                            AP
-                        </div>
+                        <img
+                            className="art-card-image"
+                            src={heroPortraitImg}
+                            alt="Ashish Pradhan"
+                            decoding="async"
+                        />
                     </div>
                 </motion.div>
-                <motion.span
-                    className="hero-badge"
-                    initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.55, delay: 0.36, ease: EASE_OUT_EXPO }}
-                >
-                    REACT / PYTHON
-                </motion.span>
-                <motion.span
-                    className="hero-badge"
-                    initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.55, delay: 0.44, ease: EASE_OUT_EXPO }}
-                >
-                    DESIGN × CODE
-                </motion.span>
+                
             </motion.div>
         </section>
     );
@@ -547,10 +529,10 @@ export function ProjectCard({ project, index, onSelect }) {
                 style={
                     canTilt
                         ? {
-                              rotateX: smoothRotateX,
-                              rotateY: smoothRotateY,
-                              transformPerspective: 920,
-                          }
+                            rotateX: smoothRotateX,
+                            rotateY: smoothRotateY,
+                            transformPerspective: 920,
+                        }
                         : undefined
                 }
             >
